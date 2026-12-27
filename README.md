@@ -54,42 +54,22 @@ Prinsip inti: **retrieval-first**, **safety by design**, **human-in-the-loop**, 
 
 ```mermaid
 flowchart TB
-    subgraph Client["HP / Tablet"]
-        UI["PWA atau Android<br/>UI, tombol suara, audio playback"]
-    end
-
-    subgraph Backend["Server Lokal atau Cloud GPU"]
-        API["FastAPI"]
-        ASR["ASR Service<br/>Omnilingual 1B mad_Latn atau MMS-1B mad"]
-        ORCH["Orchestrator"]
-        SAFE["Safety Filter<br/>red flag, dosis, diagnosis, PII"]
-        INTENT["Intent Classifier"]
-        RET["Retriever<br/>BM25/FTS5 + BGE-M3 + RapidFuzz"]
-        GEN["Generator Jawaban<br/>template atau LLM Komodo-7B<br/>hanya dengan konteks retrieval"]
-        RESP["Formatter + disclaimer"]
-        TTS["Audio<br/>rekaman penutur asli atau MMS-TTS mad"]
-        DB["SQLite FTS5<br/>korpus dan log anonim"]
-        AUD["File audio"]
-    end
-
-    UI -->|teks atau audio| API
-    API -->|suara| ASR
-    API -->|teks| ORCH
+    UI["PWA atau Android<br/>UI, tombol suara, audio playback"] -->|teks atau audio| API["FastAPI"]
+    API -->|suara| ASR["ASR Service<br/>Omnilingual 1B mad_Latn atau MMS-1B mad"]
+    API -->|teks| ORCH["Orchestrator"]
     ASR -->|teks dan confidence| ORCH
-    ORCH --> SAFE
-    SAFE -->|aman| INTENT
-    SAFE -->|red flag atau berisiko| RESP
-    INTENT --> RET
-    RET --> DB
-    RET -->|top-k| GEN
+    ORCH --> SAFE["Safety Filter<br/>red flag, dosis, diagnosis, PII"]
+    SAFE -->|aman| INTENT["Intent Classifier"]
+    SAFE -->|red flag atau berisiko| RESP["Formatter / template eskalasi + disclaimer"]
+    INTENT --> RET["Retriever<br/>BM25/FTS5 + BGE-M3 + RapidFuzz"]
+    RET --> DB["SQLite FTS5<br/>korpus tervalidasi + log anonim"]
+    RET -->|top-k| GEN["Generator Jawaban<br/>template atau LLM Komodo-7B<br/>hanya dengan konteks retrieval"]
     RET -->|entri langsung| RESP
     GEN --> RESP
-    RESP --> TTS
-    TTS --> AUD
-    REC["Respons: teks dan audio"]
-    RESP -->|teks| REC
-    TTS -->|audio| REC
-    REC -->|lewat API| UI
+    RESP --> TTS["Audio / TTS<br/>rekaman penutur asli atau MMS-TTS mad"]
+    TTS --> AUD["File audio"]
+    RESP -->|teks| OUT["Respons ke pengguna<br/>teks + audio + disclaimer"]
+    TTS -->|audio| OUT
     ORCH -.->|log anonim| DB
 ```
 
