@@ -1,4 +1,4 @@
-# Diagram Mermaid Sistem WARAS
+# Diagram Mermaid Sistem Layanan Kesehatan Ramah Bahasa — Bahasa Madura
 
 > File ini berisi **kode Mermaid mentah** dalam blok Markdown.  
 > Buka di editor yang mendukung Mermaid (VS Code + ekstensi Markdown Preview Mermaid, Obsidian, GitHub, Notion) agar blok ```mermaid dirender menjadi diagram.  

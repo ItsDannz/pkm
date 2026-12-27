@@ -1,26 +1,27 @@
-# Rencana Operasional WARAS — Bahasa Madura
+# Rencana Operasional Layanan Kesehatan Ramah Bahasa — Bahasa Madura
 
 **Keputusan tim:** Bahasa Madura dipilih sebagai bahasa daerah target (26 Desember 2026).  
 **Skema:** PKM-PM (program pemberdayaan + media pendukung).  
-**Dokumen terkait:** `analisis-ide-pkm-2027-warwas-hepabreath.md` (analisis), `riset-model-ai-dan-arsitektur-waras.md` (riset model & arsitektur).
+**Dokumen terkait:** `riset-model-ai-dan-arsitektur-madura.md` (riset model & arsitektur), `diagram-sistem-madura.md` (diagram).
 
-> **Catatan:** semua bagian yang menyebut Bahasa Jawa/Blitar di dokumen sebelumnya sekarang berstatus arsip/pembanding. Dokumen ini adalah rencana operasional yang berlaku.
+> **Fokus:** dokumen ini hanya membahas rencana untuk Bahasa Madura. Jenis mitra (rumah sakit, puskesmas, atau posyandu) belum ditentukan.
 
 ---
 
-## 0. Ringkasan Perubahan dari Rencana Jawa
+## 0. Ringkasan Rencana Madura
 
-| Aspek | Rencana Jawa (lama) | Rencana Madura (berlaku) |
-|---|---|---|
-| Bahasa | Jawa (ngoko/krama) | **Madura (enjâ'-iyâ / engghi-enten / engghi-bhunten)** |
-| Lokasi | Kabupaten Blitar | **Kabupaten di Madura: Bangkalan / Sampang / Pamekasan / Sumenep** |
-| Mitra | Posyandu lansia Blitar | **Fasilitas layanan kesehatan (rumah sakit, puskesmas, atau posyandu)** di kabupaten terpilih |
-| Nama program | WARAS | **Layanan Kesehatan Ramah Bahasa** (nama netral; "WARAS" bernuansa Jawa) |
-| ASR utama | BuzzASR/javanese (Whisper fine-tune) | **MMS-1B `mad`** atau **Omnilingual ASR 300M/1B `mad_Latn`** |
-| Whisper | Kandidat (fine-tune) | **Tidak dipakai** — tidak ada token Madura |
-| LLM teks | Qwen3-4B/8B / Komodo | **Komodo-7B-Instruct** (mendukung Madura) |
-| TTS | MMS-TTS `jav` / rekaman | **Rekaman penutur asli + MMS-TTS `mad` (eksperimental)** |
-| Risiko utama | ASR lansia/bising | **ASR Madura belum tervalidasi + data tutur/ klinis langka** |
+| Aspek | Keputusan |
+|---|---|
+| Bahasa | **Madura** (enjâ'-iyâ / engghi-enten / engghi-bhunten) |
+| Lokasi | **Kabupaten di Madura**: Bangkalan, Sampang, Pamekasan, atau Sumenep |
+| Mitra | **Fasilitas layanan kesehatan (rumah sakit, puskesmas, atau posyandu) dan komunitas lansia** — jenis belum ditentukan |
+| Nama program | **Layanan Kesehatan Ramah Bahasa** |
+| ASR utama | **Omnilingual ASR 1B `mad_Latn`** (kandidat utama; final setelah uji WER) |
+| ASR fallback | **MMS-1B-all `mad`**; fallback terakhir: input teks |
+| Whisper | Tidak dipakai — tidak ada token Bahasa Madura |
+| LLM teks | **Komodo-7B-Instruct** (opsional); fallback: template-only |
+| TTS | Rekaman penutur asli + **MMS-TTS `mad`** (eksperimental) |
+| Risiko utama | ASR Madura belum tervalidasi + data tutur/klinis langka |
 
 ---
 
@@ -29,7 +30,7 @@
 ### 1.1 Syarat lokasi
 
 - Pilih **satu kabupaten** yang ada mitra nyata dan penutur asli: **Bangkalan, Sampang, Pamekasan, atau Sumenep**.
-- Jika kampus di Surabaya/Jawa Timur: **Bangkalan** paling dekat (via Suramadu); Sampang/Pamekasan/Sumenep perlu cek jarak, waktu, dan biaya perjalanan.
+- Jika kampus di sekitar Surabaya: **Bangkalan** paling dekat (via Suramadu); Sampang/Pamekasan/Sumenep perlu cek jarak, waktu, dan biaya perjalanan.
 - Pastikan lokasi **≤200 km** dari kampus sesuai panduan PKM-PM 2026.
 - Mitra utama: **fasilitas layanan kesehatan (rumah sakit, puskesmas, atau posyandu) dan komunitas lansia** (surat kesediaan). Jenis mitra belum ditentukan.
 - Mitra pendukung: kader, PKK, karang taruna, tokoh masyarakat.
@@ -58,7 +59,7 @@
 ### 2.1 Nama program
 
 Gunakan nama netral: **“Layanan Kesehatan Ramah Bahasa”**. Jenis mitra (rumah sakit, puskesmas, atau posyandu) belum ditentukan.  
-Hindari “WARAS” karena merupakan kata Jawa (waras = sehat) dan bisa membingungkan konteks.
+Hindari nama lama yang tidak sesuai konteks Madura.
 
 ### 2.2 Opsi judul (≤20 kata, tanpa akronim/brand)
 
@@ -67,7 +68,7 @@ Hindari “WARAS” karena merupakan kata Jawa (waras = sehat) dan bisa membingu
 3. **Pendampingan Kader dan Petugas Layanan Kesehatan untuk Meningkatkan Pemahaman Istilah Kesehatan Pasien Berbahasa Madura di Kabupaten Pamekasan** (17 kata)
 4. **Pemberdayaan Kader dan Petugas Kesehatan dalam Komunikasi Lintas Bahasa Berbasis Kamus dan Asisten Penerjemah Digital Bahasa Madura di Kabupaten Sumenep** (20 kata)
 
-Ganti nama kabupaten sesuai mitra. Hindari kata “chatbot”, “AI”, “WARAS”, atau akronim lain di judul.
+Ganti nama kabupaten sesuai mitra. Hindari kata “chatbot”, “AI”, atau nama lama/akronim lain di judul.
 
 ---
 
@@ -75,11 +76,11 @@ Ganti nama kabupaten sesuai mitra. Hindari kata “chatbot”, “AI”, “WARA
 
 | Lapisan | Model | Ukuran | Lisensi | Alasan | Catatan risiko |
 |---|---|---:|---|---|---|
-| **ASR utama** | **MMS-1B-all `mad`** | 1B | CC-BY-NC 4.0 | Meta MMS mendukung `mad`; adapter per bahasa; satu model untuk banyak bahasa | Data MMS dominan bacaan/religius; kualitas percakapan lansia belum terbukti |
-| **ASR alternatif** | **Omnilingual ASR 300M/1B `mad_Latn`** | 0,3B/1B | Apache 2.0 | 1.600+ bahasa; Madura ada; lebih baru; lisensi bebas | Perlu uji WER; 7B terlalu berat; klip standar ≤40 detik |
+| **ASR utama** | **Omnilingual ASR 300M/1B `mad_Latn`** | 0,3B/1B | Apache 2.0 | 1.600+ bahasa; Madura ada; lebih baru; lisensi bebas | Perlu uji WER; 7B terlalu berat; klip standar ≤40 detik |
+| **ASR alternatif/fallback** | **MMS-1B-all `mad`** | 1B | CC-BY-NC 4.0 | Meta MMS mendukung `mad`; adapter per bahasa; satu model untuk banyak bahasa | MMS-lab (salah satu sumbernya bacaan religius) + korpus lain; kualitas percakapan lansia belum terbukti; lisensi NC |
 | **ASR yang tidak dipakai** | Whisper / Whisper fine-tune; Qwen3-ASR | — | — | Whisper tidak punya token Madura; Qwen3-ASR tidak mencakup Madura | — |
 | **LLM teks** | **Komodo-7B-Instruct** | 7B | Llama 2 | Mendukung Indonesia + 11 bahasa daerah, termasuk **Madura**; bisa RAG | Bukan model klinis; halusinasi; lisensi Llama 2; perlu uji |
-| **LLM alternatif** | Qwen3-4B/8B | 4B/8B | Apache 2.0 | Kuat untuk Indonesia/Jawa, tetapi **tidak mencantumkan Madura** | Tidak disarankan untuk Madura; hanya fallback Indonesia |
+| **LLM alternatif** | Qwen3-4B/8B | 4B/8B | Apache 2.0 | Kuat untuk Indonesia, tetapi **tidak mencantumkan Madura** | Tidak disarankan untuk Madura; hanya fallback Indonesia |
 | **Retrieval** | BM25/FTS5 + BGE-M3 + RapidFuzz | — | MIT (BGE-M3) | Exact/fuzzy wajib untuk korpus kecil; BGE-M3 untuk variasi kalimat | Embedding mungkin lemah untuk Madura; jangan andalkan sendiri |
 | **TTS** | **MMS-TTS `mad`** (eksperimental) + rekaman penutur asli | — | CC-BY-NC 4.0 | Tersedia untuk Madura; cocok prototipe | Pelafalan/register belum tentu tepat; rekaman lebih aman untuk frasa penting |
 | **Safety** | Rules + template + guardrail | — | — | Red flag, dosis, diagnosis, PII harus deterministik | LLM tidak boleh menjawab red flag |
@@ -230,14 +231,14 @@ Suara → ASR (MMS-1B `mad` atau Omnilingual 1B `mad_Latn`)
 - [ ] Susun protokol etik dan consent (rekaman suara).
 - [ ] Tetapkan judul final (ganti nama kabupaten).
 - [ ] Susun anggaran perjalanan/lapangan (Madura) dan jadwal 5 bulan.
-- [ ] Hapus semua placeholder “WARAS/Blitar/Jawa” dari calon proposal.
+- [ ] Hapus semua placeholder nama lama/Blitar/istilah non-Madura dari calon proposal.
 
 ---
 
 ## 10. Sumber
 
 1. MMS-1B-all — https://huggingface.co/facebook/mms-1b-all
-2. MMS language coverage (`mad`, `jav`) — https://dl.fbaipublicfiles.com/mms/misc/language_coverage_mms.html
+2. MMS language coverage (`mad`) — https://dl.fbaipublicfiles.com/mms/misc/language_coverage_mms.html
 3. MMS paper — https://www.jmlr.org/papers/volume25/23-1318/23-1318.pdf
 4. MMS-TTS Madura — https://huggingface.co/facebook/mms-tts-mad
 5. Omnilingual ASR — https://github.com/facebookresearch/omnilingual-asr

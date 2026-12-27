@@ -18,13 +18,11 @@ Media pendukung program pemberdayaan kader dan komunikasi kesehatan inklusif bag
 | Dokumen | Isi |
 |---|---|
 | [Rancangan Sistem (PDF)](docs/Rancangan-Sistem-Layanan-Kesehatan-Ramah-Bahasa-Madura.pdf) | Dokumen utama 13 halaman: stack, model, arsitektur, alur, deployment, data, safety, evaluasi, rencana 5 bulan |
-| [Rencana Operasional Bahasa Madura](docs/rencana-waras-bahasa-madura.md) | Keputusan, mitra, judul, stack, risiko, tindakan 14 hari |
-| [Riset Model dan Arsitektur](docs/riset-model-ai-dan-arsitektur-waras.md) | Perbandingan model, alasan pemilihan/penolakan, lisensi, BM25, deployment |
-| [Diagram Mermaid](docs/diagram-waras-mermaid.md) | Kode sumber diagram arsitektur, alur suara, alur teks, deployment/offline |
-| [Analisis Ide PKM](docs/analisis-ide-pkm-2027-warwas-hepabreath.md) | Analisis awal kedua ide WARAS dan HEPA-BREATH; bagian Jawa bersifat pembanding |
-| [Arsip: analisis awal Bahasa Jawa](docs/archive/analisis-awal-bahasa-jawa.md) | README lama; dipertahankan sebagai arsip, bukan rencana yang berlaku |
+| [Rencana Operasional Bahasa Madura](docs/rencana-layanan-kesehatan-ramah-bahasa-madura.md) | Keputusan, mitra, judul, stack, risiko, tindakan 14 hari |
+| [Riset Model dan Arsitektur](docs/riset-model-ai-dan-arsitektur-madura.md) | Perbandingan model Madura, alasan pemilihan/penolakan, lisensi, BM25, deployment |
+| [Diagram Mermaid](docs/diagram-sistem-madura.md) | Kode sumber diagram arsitektur, alur suara, alur teks, deployment/offline |
 
-> **Catatan nama:** “WARAS” adalah kata Jawa. Untuk konteks Bahasa Madura, nama program yang dipakai adalah **Layanan Kesehatan Ramah Bahasa** — nama netral karena jenis mitra (rumah sakit, puskesmas, atau posyandu) belum ditentukan.
+> **Catatan nama:** nama program yang dipakai adalah **Layanan Kesehatan Ramah Bahasa** — nama netral karena jenis mitra (rumah sakit, puskesmas, atau posyandu) belum ditentukan. Repositori ini fokus pada Bahasa Madura.
 
 ---
 
@@ -73,7 +71,7 @@ flowchart TB
     ORCH -.->|log anonim| DB
 ```
 
-Detail diagram alur: lihat [Diagram Mermaid](docs/diagram-waras-mermaid.md).
+Detail diagram alur: lihat [Diagram Mermaid](docs/diagram-sistem-madura.md).
 
 ## Alur Input Suara
 
@@ -198,12 +196,9 @@ Teks   → Normalisasi → Safety → Intent → Retrieval → Template/LLM opsi
 ├── README.md
 └── docs/
     ├── Rancangan-Sistem-Layanan-Kesehatan-Ramah-Bahasa-Madura.pdf
-    ├── rencana-waras-bahasa-madura.md
-    ├── riset-model-ai-dan-arsitektur-waras.md
-    ├── analisis-ide-pkm-2027-warwas-hepabreath.md
-    ├── diagram-waras-mermaid.md
-    └── archive/
-        └── analisis-awal-bahasa-jawa.md
+    ├── rencana-layanan-kesehatan-ramah-bahasa-madura.md
+    ├── riset-model-ai-dan-arsitektur-madura.md
+    └── diagram-sistem-madura.md
 ```
 
 ---
