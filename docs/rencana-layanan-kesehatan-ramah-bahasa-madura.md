@@ -54,25 +54,7 @@
 
 ---
 
-## 2. Judul dan Nama Program
-
-### 2.1 Nama program
-
-Gunakan nama netral: **“Layanan Kesehatan Ramah Bahasa”**. Jenis mitra (rumah sakit, puskesmas, atau posyandu) belum ditentukan.  
-Hindari nama lama yang tidak sesuai konteks Madura.
-
-### 2.2 Opsi judul (≤20 kata, tanpa akronim/brand)
-
-1. **Pemberdayaan Kader dan Petugas Layanan Kesehatan melalui Media Dwibahasa dan Penerjemah Digital untuk Komunikasi Kesehatan Bahasa Madura di Kabupaten Bangkalan** (20 kata)
-2. **Penguatan Komunikasi Kesehatan Lintas Bahasa melalui Pelatihan Kader dan Media Penerjemah Bahasa Madura di Layanan Kesehatan Kabupaten Sampang** (18 kata)
-3. **Pendampingan Kader dan Petugas Layanan Kesehatan untuk Meningkatkan Pemahaman Istilah Kesehatan Pasien Berbahasa Madura di Kabupaten Pamekasan** (17 kata)
-4. **Pemberdayaan Kader dan Petugas Kesehatan dalam Komunikasi Lintas Bahasa Berbasis Kamus dan Asisten Penerjemah Digital Bahasa Madura di Kabupaten Sumenep** (20 kata)
-
-Ganti nama kabupaten sesuai mitra. Hindari kata “chatbot”, “AI”, atau nama lama/akronim lain di judul.
-
----
-
-## 3. Stack Model AI untuk Madura (Final)
+## 2. Stack Model AI untuk Madura (Final)
 
 | Lapisan | Model | Ukuran | Lisensi | Alasan | Catatan risiko |
 |---|---|---:|---|---|---|
@@ -89,16 +71,16 @@ Ganti nama kabupaten sesuai mitra. Hindari kata “chatbot”, “AI”, atau na
 
 ---
 
-## 4. Data Bahasa Madura yang Harus Dibangun
+## 3. Data Bahasa Madura yang Harus Dibangun
 
-### 4.1 Sumber yang sudah ada
+### 3.1 Sumber yang sudah ada
 
 - **NusaX** dan **NusaWrites**: korpus paralel umum, termasuk Madura; domain umum, bukan klinis.
 - **INMAD (2025)**: ±23.086 baris / 11.548 pasangan paralel Inggris–Indonesia–Madura; **hanya register `engghi-enten`**; bukan klinis.
 - **MMS/Omnilingual**: data tutur untuk latihan ASR; bukan data klinis.
 - **Belum ada** korpus klinis Madura yang tervalidasi untuk anamnesis/edukasi pasien.
 
-### 4.2 Korpus yang harus dibuat
+### 3.2 Korpus yang harus dibuat
 
 | Komponen | Target |
 |---|---|
@@ -110,7 +92,7 @@ Ganti nama kabupaten sesuai mitra. Hindari kata “chatbot”, “AI”, atau na
 | Validasi | 2–3 penutur asli + 1–2 klinisi; catat kesepakatan |
 | Red flags | Daftar gejala bahaya dalam bahasa Madura + padanan Indonesia |
 
-### 4.3 Skema data minimal
+### 3.3 Skema data minimal
 
 ```json
 {
@@ -135,7 +117,7 @@ Jangan mengarang istilah Madura di proposal sebelum divalidasi penutur asli; gun
 
 ---
 
-## 5. Arsitektur Singkat (sama seperti dokumen riset)
+## 4. Arsitektur Singkat (sama seperti dokumen riset)
 
 ```
 HP/PWA
@@ -168,9 +150,9 @@ Suara → ASR (MMS-1B `mad` atau Omnilingual 1B `mad_Latn`)
 
 ---
 
-## 6. Rencana Uji ASR Madura (Wajib Sebelum Klaim)
+## 5. Rencana Uji ASR Madura (Wajib Sebelum Klaim)
 
-### 6.1 Protokol
+### 5.1 Protokol
 
 - Rekam **50–100 frasa** kesehatan umum dari **10–20 penutur asli** (lansia, pria/wanita, kondisi bising, beberapa dialek jika memungkinkan).
 - Uji dua model: **MMS-1B `mad`** vs **Omnilingual ASR 300M/1B `mad_Latn`**.
@@ -178,13 +160,13 @@ Suara → ASR (MMS-1B `mad` atau Omnilingual 1B `mad_Latn`)
 - Uji juga pada **frasa yang mengandung istilah klinis** (setelah divalidasi).
 - Simpan hasil sebagai lampiran proposal.
 
-### 6.2 Keputusan go/no-go
+### 5.2 Keputusan go/no-go
 
 - Jika WER frasa terbatas **≤20%** dan kesalahan kritis rendah → suara boleh dipakai dengan konfirmasi.
 - Jika WER lebih tinggi → **teks-first**; input suara hanya untuk frasa tertentu; jangan janjikan percakapan bebas.
 - Jangan mengklaim “akurat” tanpa angka WER pada penutur sasaran.
 
-### 6.3 Evaluasi lain
+### 5.3 Evaluasi lain
 
 - Retrieval: Recall@1/@3 pada 50–100 query.
 - LLM: akurasi klinis, critical safety error = 0, hallucination rate; bandingkan retrieval-only vs retrieval+LLM.
@@ -193,7 +175,7 @@ Suara → ASR (MMS-1B `mad` atau Omnilingual 1B `mad_Latn`)
 
 ---
 
-## 7. Rencana 5 Bulan
+## 6. Rencana 5 Bulan
 
 | Bulan | Fokus | Milestone |
 |---|---|---|
@@ -207,7 +189,7 @@ Suara → ASR (MMS-1B `mad` atau Omnilingual 1B `mad_Latn`)
 
 ---
 
-## 8. Risiko Khusus Madura
+## 7. Risiko Khusus Madura
 
 | Risiko | Mitigasi |
 |---|---|
@@ -222,7 +204,7 @@ Suara → ASR (MMS-1B `mad` atau Omnilingual 1B `mad_Latn`)
 
 ---
 
-## 9. Tindakan 14 Hari
+## 8. Tindakan 14 Hari
 
 - [ ] Pilih kabupaten + nama fasilitas layanan kesehatan mitra (rumah sakit, puskesmas, atau posyandu); minta surat kesediaan.
 - [ ] Rekrut 2–3 penutur asli Madura (termasuk lansia) + 1 klinisi.
@@ -235,7 +217,7 @@ Suara → ASR (MMS-1B `mad` atau Omnilingual 1B `mad_Latn`)
 
 ---
 
-## 10. Sumber
+## 9. Sumber
 
 1. MMS-1B-all — https://huggingface.co/facebook/mms-1b-all
 2. MMS language coverage (`mad`) — https://dl.fbaipublicfiles.com/mms/misc/language_coverage_mms.html
