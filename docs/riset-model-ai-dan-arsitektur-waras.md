@@ -517,7 +517,7 @@ Prompt sistem (ringkas):
 **Proses:**
 - Intent `istilah`, retrieval definisi hipertensi.
 - Output dalam Jawa sederhana + audio:
-  - "Hipertensi = tekanan darah tinggi. Perlu diperiksa tekanan darahnya di posyandu."
+  - "Hipertensi = tekanan darah tinggi. Perlu diperiksa tekanan darahnya di fasilitas layanan kesehatan."
   - Sumber: `KW-031`.
   - Bukan dosis/pengobatan.
 

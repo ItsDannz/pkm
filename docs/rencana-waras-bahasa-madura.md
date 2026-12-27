@@ -14,8 +14,8 @@
 |---|---|---|
 | Bahasa | Jawa (ngoko/krama) | **Madura (enjâ'-iyâ / engghi-enten / engghi-bhunten)** |
 | Lokasi | Kabupaten Blitar | **Kabupaten di Madura: Bangkalan / Sampang / Pamekasan / Sumenep** |
-| Mitra | Posyandu lansia Blitar | Posyandu lansia/puskesmas di kabupaten terpilih |
-| Nama program | WARAS | **Posyandu Ramah Bahasa** (nama netral; "WARAS" bernuansa Jawa) |
+| Mitra | Posyandu lansia Blitar | **Fasilitas layanan kesehatan (rumah sakit, puskesmas, atau posyandu)** di kabupaten terpilih |
+| Nama program | WARAS | **Layanan Kesehatan Ramah Bahasa** (nama netral; "WARAS" bernuansa Jawa) |
 | ASR utama | BuzzASR/javanese (Whisper fine-tune) | **MMS-1B `mad`** atau **Omnilingual ASR 300M/1B `mad_Latn`** |
 | Whisper | Kandidat (fine-tune) | **Tidak dipakai** — tidak ada token Madura |
 | LLM teks | Qwen3-4B/8B / Komodo | **Komodo-7B-Instruct** (mendukung Madura) |
@@ -31,7 +31,7 @@
 - Pilih **satu kabupaten** yang ada mitra nyata dan penutur asli: **Bangkalan, Sampang, Pamekasan, atau Sumenep**.
 - Jika kampus di Surabaya/Jawa Timur: **Bangkalan** paling dekat (via Suramadu); Sampang/Pamekasan/Sumenep perlu cek jarak, waktu, dan biaya perjalanan.
 - Pastikan lokasi **≤200 km** dari kampus sesuai panduan PKM-PM 2026.
-- Mitra utama: **Puskesmas dan Posyandu Lansia** (surat kesediaan).
+- Mitra utama: **fasilitas layanan kesehatan (rumah sakit, puskesmas, atau posyandu) dan komunitas lansia** (surat kesediaan). Jenis mitra belum ditentukan.
 - Mitra pendukung: kader, PKK, karang taruna, tokoh masyarakat.
 
 ### 1.2 Syarat penutur asli
@@ -41,12 +41,12 @@
   - penutur lansia (untuk memeriksa istilah dan register yang wajar untuk pasien lansia);
   - penutur yang memahami **tingkat tutur** (enjâ'-iyâ, engghi-enten, engghi-bhunten);
   - penutur dari dialek kabupaten yang dipilih (Bangkalan/Sampang/Pamekasan/Sumenep).
-- Minimal **1 klinisi** (dokter/perawat puskesmas) untuk validasi istilah medis dan red flags.
+- Minimal **1 klinisi** (dokter/perawat mitra) untuk validasi istilah medis dan red flags.
 
 ### 1.3 Pertanyaan yang harus dijawab sebelum menulis proposal
 
 1. Kabupaten mana yang dipilih? Mengapa?
-2. Nama puskesmas/posyandu mitra? Berapa lansia dan kader?
+2. Nama fasilitas layanan kesehatan mitra (rumah sakit, puskesmas, atau posyandu)? Berapa lansia dan kader?
 3. Berapa penutur asli yang bersedia? Dari usia dan desa mana?
 4. Apakah tim bisa berkomunikasi dasar dalam bahasa Madura atau perlu penerjemah/validator?
 5. Apakah mitra bersedia melanjutkan program setelah 5 bulan?
@@ -57,15 +57,15 @@
 
 ### 2.1 Nama program
 
-Gunakan nama netral: **“Posyandu Ramah Bahasa”**.  
+Gunakan nama netral: **“Layanan Kesehatan Ramah Bahasa”**. Jenis mitra (rumah sakit, puskesmas, atau posyandu) belum ditentukan.  
 Hindari “WARAS” karena merupakan kata Jawa (waras = sehat) dan bisa membingungkan konteks.
 
 ### 2.2 Opsi judul (≤20 kata, tanpa akronim/brand)
 
-1. **Pemberdayaan Kader Posyandu Lansia melalui Media Dwibahasa dan Penerjemah Digital untuk Komunikasi Kesehatan Bahasa Madura di Kabupaten Bangkalan** (18 kata)
-2. **Penguatan Komunikasi Kesehatan Lintas Bahasa melalui Pelatihan Kader dan Media Penerjemah Bahasa Madura di Posyandu Lansia Kabupaten Sampang** (18 kata)
-3. **Pendampingan Kader Posyandu Lansia untuk Meningkatkan Pemahaman Istilah Kesehatan Pasien Berbahasa Madura di Kabupaten Pamekasan** (17 kata)
-4. **Pemberdayaan Kader Kesehatan dalam Komunikasi Lintas Bahasa Berbasis Kamus dan Asisten Penerjemah Digital Bahasa Madura di Kabupaten Sumenep** (18 kata)
+1. **Pemberdayaan Kader dan Petugas Layanan Kesehatan melalui Media Dwibahasa dan Penerjemah Digital untuk Komunikasi Kesehatan Bahasa Madura di Kabupaten Bangkalan** (20 kata)
+2. **Penguatan Komunikasi Kesehatan Lintas Bahasa melalui Pelatihan Kader dan Media Penerjemah Bahasa Madura di Layanan Kesehatan Kabupaten Sampang** (18 kata)
+3. **Pendampingan Kader dan Petugas Layanan Kesehatan untuk Meningkatkan Pemahaman Istilah Kesehatan Pasien Berbahasa Madura di Kabupaten Pamekasan** (17 kata)
+4. **Pemberdayaan Kader dan Petugas Kesehatan dalam Komunikasi Lintas Bahasa Berbasis Kamus dan Asisten Penerjemah Digital Bahasa Madura di Kabupaten Sumenep** (20 kata)
 
 Ganti nama kabupaten sesuai mitra. Hindari kata “chatbot”, “AI”, “WARAS”, atau akronim lain di judul.
 
@@ -199,7 +199,7 @@ Suara → ASR (MMS-1B `mad` atau Omnilingual 1B `mad_Latn`)
 | 1 | Mitra, penutur asli, etik, korpus | Surat mitra; 2–3 validator; 100–150 frasa; protokol etik; baseline; uji awal MMS/Omni |
 | 2 | Media & chatbot | Kamus digital, retrieval, safety, UI PWA; rekaman audio; integrasi ASR; uji internal |
 | 3 | Pelatihan & uji coba | Pelatihan kader; uji usability 10–20 pengguna; perbaikan; mulai pendampingan |
-| 4 | Pendampingan & evaluasi | Pilot posyandu; log anonim; pre-post; teach-back; FGD |
+| 4 | Pendampingan & evaluasi | Pilot di mitra layanan; log anonim; pre-post; teach-back; FGD |
 | 5 | Finalisasi & serah terima | Buku Pedoman Mitra; SOP; laporan; video; artikel/poster; monitoring 3 bulan |
 
 **Catatan:** jika ASR Madura belum memadai pada bulan 2–3, luncurkan versi **teks + audio** dulu; suara menjadi fitur opsional.
@@ -223,7 +223,7 @@ Suara → ASR (MMS-1B `mad` atau Omnilingual 1B `mad_Latn`)
 
 ## 9. Tindakan 14 Hari
 
-- [ ] Pilih kabupaten + nama puskesmas/posyandu mitra; minta surat kesediaan.
+- [ ] Pilih kabupaten + nama fasilitas layanan kesehatan mitra (rumah sakit, puskesmas, atau posyandu); minta surat kesediaan.
 - [ ] Rekrut 2–3 penutur asli Madura (termasuk lansia) + 1 klinisi.
 - [ ] Kumpulkan 50 frasa awal dan 20 penutur uji untuk WER.
 - [ ] Uji MMS-1B `mad` dan Omnilingual 1B `mad_Latn` pada 30–50 frasa.

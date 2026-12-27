@@ -1,4 +1,4 @@
-# Posyandu Ramah Bahasa
+# Layanan Kesehatan Ramah Bahasa
 
 **Asisten Percakapan Kesehatan Dwibahasa Indonesia–Madura**  
 Media pendukung program pemberdayaan kader dan komunikasi kesehatan inklusif bagi pasien lansia penutur Bahasa Madura.
@@ -17,14 +17,14 @@ Media pendukung program pemberdayaan kader dan komunikasi kesehatan inklusif bag
 
 | Dokumen | Isi |
 |---|---|
-| [Rancangan Sistem (PDF)](docs/Rancangan-Sistem-Posyandu-Ramah-Bahasa-Madura.pdf) | Dokumen utama 13 halaman: stack, model, arsitektur, alur, deployment, data, safety, evaluasi, rencana 5 bulan |
+| [Rancangan Sistem (PDF)](docs/Rancangan-Sistem-Layanan-Kesehatan-Ramah-Bahasa-Madura.pdf) | Dokumen utama 13 halaman: stack, model, arsitektur, alur, deployment, data, safety, evaluasi, rencana 5 bulan |
 | [Rencana Operasional Bahasa Madura](docs/rencana-waras-bahasa-madura.md) | Keputusan, mitra, judul, stack, risiko, tindakan 14 hari |
 | [Riset Model dan Arsitektur](docs/riset-model-ai-dan-arsitektur-waras.md) | Perbandingan model, alasan pemilihan/penolakan, lisensi, BM25, deployment |
 | [Diagram Mermaid](docs/diagram-waras-mermaid.md) | Kode sumber diagram arsitektur, alur suara, alur teks, deployment/offline |
 | [Analisis Ide PKM](docs/analisis-ide-pkm-2027-warwas-hepabreath.md) | Analisis awal kedua ide WARAS dan HEPA-BREATH; bagian Jawa bersifat pembanding |
 | [Arsip: analisis awal Bahasa Jawa](docs/archive/analisis-awal-bahasa-jawa.md) | README lama; dipertahankan sebagai arsip, bukan rencana yang berlaku |
 
-> **Catatan nama:** “WARAS” adalah kata Jawa. Untuk konteks Bahasa Madura, nama program yang dipakai adalah **Posyandu Ramah Bahasa**.
+> **Catatan nama:** “WARAS” adalah kata Jawa. Untuk konteks Bahasa Madura, nama program yang dipakai adalah **Layanan Kesehatan Ramah Bahasa** — nama netral karena jenis mitra (rumah sakit, puskesmas, atau posyandu) belum ditentukan.
 
 ---
 
@@ -142,7 +142,7 @@ Teks   → Normalisasi → Safety → Intent → Retrieval → Template/LLM opsi
 ## Status dan Rencana
 
 - [x] Analisis ide dan pemilihan skema PKM-PM
-- [x] Keputusan Bahasa Madura; nama program Posyandu Ramah Bahasa
+- [x] Keputusan Bahasa Madura; nama program Layanan Kesehatan Ramah Bahasa
 - [x] Riset model dan lisensi
 - [x] Rancangan arsitektur, alur, data, safety, evaluasi, dan PDF v1.0
 - [x] Diagram Mermaid
@@ -161,7 +161,7 @@ Teks   → Normalisasi → Safety → Intent → Retrieval → Template/LLM opsi
 | 1 | Mitra, penutur asli, etik, korpus | Surat mitra; validator; 100–150 frasa; protokol etik; baseline; uji awal ASR |
 | 2 | Media dan chatbot | Kamus digital; retrieval BM25; safety; UI PWA; rekaman audio; integrasi ASR; uji internal |
 | 3 | Pelatihan dan uji coba | Pelatihan kader; uji usability 10–20 pengguna; perbaikan; mulai pendampingan |
-| 4 | Pendampingan dan evaluasi | Pilot posyandu; log anonim; pre-post; teach-back; FGD |
+| 4 | Pendampingan dan evaluasi | Pilot di mitra layanan; log anonim; pre-post; teach-back; FGD |
 | 5 | Finalisasi dan serah terima | Buku Pedoman Mitra; SOP; laporan; video; artikel/poster; monitoring 3 bulan |
 
 ---
@@ -172,7 +172,7 @@ Teks   → Normalisasi → Safety → Intent → Retrieval → Template/LLM opsi
 .
 ├── README.md
 └── docs/
-    ├── Rancangan-Sistem-Posyandu-Ramah-Bahasa-Madura.pdf
+    ├── Rancangan-Sistem-Layanan-Kesehatan-Ramah-Bahasa-Madura.pdf
     ├── rencana-waras-bahasa-madura.md
     ├── riset-model-ai-dan-arsitektur-waras.md
     ├── analisis-ide-pkm-2027-warwas-hepabreath.md
