@@ -10,46 +10,24 @@
 
 ```mermaid
 flowchart TB
-    subgraph Client["HP / Tablet"]
-        UI["PWA atau Android<br/>UI, tombol suara, audio playback"]
-    end
-
-    subgraph Backend["Server Lokal atau Cloud GPU"]
-        API["FastAPI"]
-        ASR["ASR Service<br/>MMS-1B mad atau Omnilingual 1B mad_Latn"]
-        ORCH["Orchestrator"]
-        SAFE["Safety Filter<br/>red flag, dosis, diagnosis, PII"]
-        INTENT["Intent Classifier"]
-        RET["Retriever<br/>BM25/FTS5 + BGE-M3 + RapidFuzz"]
-        GEN["Generator Jawaban<br/>template atau LLM Komodo-7B<br/>hanya dengan konteks retrieval"]
-        RESP["Formatter + disclaimer"]
-        TTS["Audio<br/>rekaman penutur asli atau MMS-TTS mad"]
-        DB["SQLite FTS5<br/>korpus dan log anonim"]
-        AUD["File audio"]
-    end
-
-    UI -->|teks atau audio| API
-    API -->|suara| ASR
-    API -->|teks| ORCH
+    UI["PWA atau Android<br/>UI, tombol suara, audio playback"] -->|teks atau audio| API["FastAPI"]
+    API -->|suara| ASR["ASR Service<br/>Omnilingual 1B mad_Latn atau MMS-1B mad"]
+    API -->|teks| ORCH["Orchestrator"]
     ASR -->|teks dan confidence| ORCH
-    ORCH --> SAFE
-    SAFE -->|aman| INTENT
-    SAFE -->|red flag atau berisiko| RESP
-    INTENT --> RET
-    RET --> DB
-    RET -->|top-k| GEN
+    ORCH --> SAFE["Safety Filter<br/>red flag, dosis, diagnosis, PII"]
+    SAFE -->|aman| INTENT["Intent Classifier"]
+    SAFE -->|red flag atau berisiko| RESP["Formatter / template eskalasi + disclaimer"]
+    INTENT --> RET["Retriever<br/>BM25/FTS5 + BGE-M3 + RapidFuzz"]
+    RET --> DB["SQLite FTS5<br/>korpus tervalidasi + log anonim"]
+    RET -->|top-k| GEN["Generator Jawaban<br/>template atau LLM Komodo-7B<br/>hanya dengan konteks retrieval"]
     RET -->|entri langsung| RESP
     GEN --> RESP
-    RESP --> TTS
-    TTS --> AUD
-    REC["Respons: teks dan audio"]
-    RESP -->|teks| REC
-    TTS -->|audio| REC
-    REC -->|lewat API| UI
+    RESP --> TTS["Audio / TTS<br/>rekaman penutur asli atau MMS-TTS mad"]
+    TTS --> AUD["File audio"]
+    RESP -->|teks| OUT["Respons ke pengguna<br/>teks + audio + disclaimer"]
+    TTS -->|audio| OUT
     ORCH -.->|log anonim| DB
 ```
-
-> **Catatan versi ini:** alur respons diringkas lewat node `Respons` agar tidak ada edge balik yang membuat layout Mermaid kacau. Diagram 2 (sequence) tetap menjadi acuan alur runtime yang detail.
 
 ## 2. Alur input suara
 
@@ -123,26 +101,11 @@ flowchart TD
 
 ```mermaid
 flowchart TB
-    subgraph Client["Client"]
-        PWA["PWA di iPhone atau Android"]
-    end
-
-    subgraph Server["Server Lokal 1 GPU 24GB"]
-        API["FastAPI"]
-        ASR["ASR Madura"]
-        RET["BM25 dan BGE-M3"]
-        LLM["Komodo-7B 4-bit"]
-        TTS["Audio dan TTS"]
-        DB["SQLite FTS5"]
-    end
-
-    OFF["Mode offline PWA<br/>kamus, BM25, template, audio"]
-
-    PWA -->|HTTPS lokal| API
-    API --> ASR
-    API --> RET
-    API --> LLM
-    API --> TTS
-    RET --> DB
-    PWA -.->|tanpa server| OFF
+    PWA["PWA di iPhone atau Android"] -->|HTTPS lokal| API["FastAPI"]
+    API --> ASR["ASR Madura"]
+    API --> RET["BM25 dan BGE-M3"]
+    API --> LLM["Komodo-7B 4-bit"]
+    API --> TTS["Audio dan TTS"]
+    RET --> DB["SQLite FTS5"]
+    PWA -.->|tanpa server| OFF["Mode offline PWA<br/>kamus, BM25, template, audio"]
 ```
