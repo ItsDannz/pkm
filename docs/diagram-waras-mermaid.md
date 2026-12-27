@@ -32,45 +32,26 @@ flowchart TB
 ## 2. Alur input suara
 
 ```mermaid
-sequenceDiagram
-    autonumber
-    actor K as Kader atau Pasien
-    participant UI as PWA atau Android
-    participant API as FastAPI
-    participant ASR as ASR Service
-    participant SF as Safety Filter
-    participant R as Retriever
-    participant LLM as LLM Opsional
-    participant TTS as Audio dan TTS
-
-    K->>UI: Tekan tombol suara dan pilih bahasa
-    UI->>UI: Rekam audio 3 sampai 10 detik
-    UI->>API: POST /asr audio
-    API->>ASR: Transkripsi bahasa Madura
-    ASR-->>API: Teks dan confidence
-    alt confidence rendah
-        API-->>UI: Ulangi atau ketik
-    else confidence cukup
-        API->>SF: Cek red flag, dosis, diagnosis, PII
-        alt red flag
-            SF-->>API: Eskalasi
-            API-->>UI: Instruksi hubungi petugas
-        else aman
-            API->>R: Cari di korpus tervalidasi
-            R-->>API: Top-k entri dan skor
-            alt retrieval cukup
-                opt LLM diaktifkan
-                    API->>LLM: Susun jawaban dari konteks
-                    LLM-->>API: Jawaban terstruktur
-                end
-                API->>TTS: Siapkan audio
-                TTS-->>API: File audio
-                API-->>UI: Teks, audio, disclaimer
-            else retrieval rendah
-                API-->>UI: Minta klarifikasi atau eskalasi
-            end
-        end
-    end
+flowchart TD
+    A["Pengguna menekan tombol suara<br/>pilih bahasa Madura atau Indonesia"] --> B["Rekam audio 3-10 detik"]
+    B --> C["POST /asr"]
+    C --> D["ASR: Omnilingual 1B mad_Latn atau MMS-1B mad"]
+    D --> E{"Confidence cukup?"}
+    E -->|tidak| F["Minta ulangi atau ketik"]
+    E -->|ya| G["Safety Filter<br/>red flag, dosis, diagnosis, PII"]
+    G --> H{"Red flag?"}
+    H -->|ya| I["Eskalasi ke petugas<br/>tanpa LLM"]
+    H -->|tidak| J["Retrieval hybrid<br/>BM25/FTS5 + BGE-M3 + RapidFuzz"]
+    J --> K{"Skor retrieval cukup?"}
+    K -->|tidak| L["Minta klarifikasi atau eskalasi"]
+    K -->|ya| M["Template atau LLM opsional<br/>Komodo-7B, konteks retrieval"]
+    M --> N["Guardrail + disclaimer + sumber"]
+    N --> O["TTS / audio playback"]
+    O --> P["Tampilkan teks + audio"]
+    P --> Q["Log anonim + feedback"]
+    F --> P
+    I --> P
+    L --> P
 ```
 
 ## 3. Alur input teks dan safety

@@ -75,6 +75,31 @@ flowchart TB
 
 Detail diagram alur: lihat [Diagram Mermaid](docs/diagram-waras-mermaid.md).
 
+## Alur Input Suara
+
+```mermaid
+flowchart TD
+    A["Pengguna menekan tombol suara<br/>pilih bahasa Madura atau Indonesia"] --> B["Rekam audio 3-10 detik"]
+    B --> C["POST /asr"]
+    C --> D["ASR: Omnilingual 1B mad_Latn atau MMS-1B mad"]
+    D --> E{"Confidence cukup?"}
+    E -->|tidak| F["Minta ulangi atau ketik"]
+    E -->|ya| G["Safety Filter<br/>red flag, dosis, diagnosis, PII"]
+    G --> H{"Red flag?"}
+    H -->|ya| I["Eskalasi ke petugas<br/>tanpa LLM"]
+    H -->|tidak| J["Retrieval hybrid<br/>BM25/FTS5 + BGE-M3 + RapidFuzz"]
+    J --> K{"Skor retrieval cukup?"}
+    K -->|tidak| L["Minta klarifikasi atau eskalasi"]
+    K -->|ya| M["Template atau LLM opsional<br/>Komodo-7B, konteks retrieval"]
+    M --> N["Guardrail + disclaimer + sumber"]
+    N --> O["TTS / audio playback"]
+    O --> P["Tampilkan teks + audio"]
+    P --> Q["Log anonim + feedback"]
+    F --> P
+    I --> P
+    L --> P
+```
+
 ---
 
 ## Rencana Stack
